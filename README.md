@@ -192,5 +192,3 @@ Answer the call and talk: the agent replies within a sentence or two. Ask to be 
 ## License
 
 [MIT](./LICENSE) © Vobiz
-
-**Maintainer:** Piyush Sahoo · [LinkedIn](https://www.linkedin.com/in/piyush-s713/)
