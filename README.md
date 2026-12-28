@@ -47,8 +47,8 @@ Use this when you want the most control over latency and audio. For a quicker st
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/vobiz-ai/Vobiz-All-XML-python.git
-cd Vobiz-All-XML-python
+git clone https://github.com/vobiz-ai/vobiz-xml-all-features.git
+cd vobiz-xml-all-features
 ```
 
 ### 2. Install the dependencies
@@ -178,14 +178,14 @@ Answer the call and talk: the agent replies within a sentence or two. Ask to be 
 
 - [Docs page for this example](https://www.vobiz.ai/docs/examples/vobiz-all-xml)
 - [Reference](./REFERENCE.md): the full call flow, file layout, endpoints and customization notes
-- [Pipecat voice agent on Vobiz audio streams](https://github.com/vobiz-ai/Vobiz-X-Pipecat): the same streaming approach with a Pipecat pipeline.
+- [Pipecat voice agent on Vobiz audio streams](https://github.com/vobiz-ai/vobiz-pipecat-agent): the same streaming approach with a Pipecat pipeline.
 - [Bun WebSocket server for Vobiz call audio](https://www.vobiz.ai/docs/examples/vobiz-bun-media-stream): a minimal WebSocket media server in Bun.
-- [LiveKit all-in-one voice agent for Vobiz](https://github.com/vobiz-ai/Livekit-Vobiz-All-feature-Example): a LiveKit agent over SIP instead of a stream.
+- [LiveKit all-in-one voice agent for Vobiz](https://github.com/vobiz-ai/vobiz-livekit-all-features): a LiveKit agent over SIP instead of a stream.
 - [Stream events: the WebSocket message flow](https://www.vobiz.ai/docs/xml/stream/stream-events): every event on the stream.
 
 ## Support
 
-- **A problem with this example:** [open an issue](https://github.com/vobiz-ai/Vobiz-All-XML-python/issues).
+- **A problem with this example:** [open an issue](https://github.com/vobiz-ai/vobiz-xml-all-features/issues).
 - **Your account, your numbers or a live call:** in the [Vobiz Console](https://console.vobiz.ai), click **Support** > **Submit a Ticket**. Include the call UUID and the time of the call. Never share your Auth Token.
 - **Platform status:** [status.vobiz.ai](https://status.vobiz.ai)
 

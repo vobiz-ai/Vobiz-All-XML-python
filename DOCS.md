@@ -47,14 +47,14 @@ python server.py
 
 | # | Example | What it does |
 | --- | --- | --- |
-| **01** | [IVR Menu](https://github.com/vobiz-ai/Vobiz-IVR-XML-Python) | Multi-level Interactive Voice Response menu with dynamic config and call analytics |
-| **02** | [Voicemail](https://github.com/vobiz-ai/Vobiz-Voicemail-XML-Python) | Caller leaves a voice message — recording is saved, retrievable via admin API |
-| **03** | [OTP Call](https://github.com/vobiz-ai/Vobiz-OTP-call-XML-Python) | Generate a 6-digit OTP, call the user, read it digit by digit, verify on your backend |
-| **04** | [Appointment Reminder](https://github.com/vobiz-ai/Vobiz-Appointment-reminder-XML-Python) | Outbound reminder call with confirm / reschedule / cancel — outcomes stored per appointment |
-| **05** | [Call Survey](https://github.com/vobiz-ai/Vobiz-Call-Survey-XML-Python) | Outbound 3-question DTMF survey with results API and CSV export |
-| **06** | [Call Queue](https://github.com/vobiz-ai/Vobiz-Call-Queue-XML-Python) | Hold music queue with round-robin agent dispatch, retry cycles and voicemail fallback |
+| **01** | [IVR Menu](https://github.com/vobiz-ai/vobiz-xml-ivr) | Multi-level Interactive Voice Response menu with dynamic config and call analytics |
+| **02** | [Voicemail](https://github.com/vobiz-ai/vobiz-xml-voicemail) | Caller leaves a voice message — recording is saved, retrievable via admin API |
+| **03** | [OTP Call](https://github.com/vobiz-ai/vobiz-xml-otp-call) | Generate a 6-digit OTP, call the user, read it digit by digit, verify on your backend |
+| **04** | [Appointment Reminder](https://github.com/vobiz-ai/vobiz-xml-appointment-reminder) | Outbound reminder call with confirm / reschedule / cancel — outcomes stored per appointment |
+| **05** | [Call Survey](https://github.com/vobiz-ai/vobiz-xml-call-survey) | Outbound 3-question DTMF survey with results API and CSV export |
+| **06** | [Call Queue](https://github.com/vobiz-ai/vobiz-xml-call-queue) | Hold music queue with round-robin agent dispatch, retry cycles and voicemail fallback |
 | **07** | [Language Selection](https://github.com/vobiz-ai/Vobiz-Language-Selection-XML-Python) | Bilingual IVR with caller language preference memory — repeat callers skip the menu |
-| **08** | [Number Capture](https://github.com/vobiz-ai/Vobiz-Number-Capture-XML-Python) | Collect a caller's phone number via keypad (DTMF + # terminator) with validation and duplicate detection |
+| **08** | [Number Capture](https://github.com/vobiz-ai/vobiz-xml-number-capture) | Collect a caller's phone number via keypad (DTMF + # terminator) with validation and duplicate detection |
 
 ---
 
@@ -63,7 +63,7 @@ python server.py
 > Multi-level Interactive Voice Response menu with dynamic config and call analytics
 
 **Repos:**
-- Work:     [vobiz-ai/Vobiz-IVR-XML-Python](https://github.com/vobiz-ai/Vobiz-IVR-XML-Python)
+- Work:     [vobiz-ai/vobiz-xml-ivr](https://github.com/vobiz-ai/vobiz-xml-ivr)
 - Personal: [Piyush-sahoo/Vobiz-IVR-XML-Python](https://github.com/Piyush-sahoo/Vobiz-IVR-XML-Python)
 
 ### Use Case
@@ -167,7 +167,7 @@ python server.py
 > Caller leaves a voice message — recording is saved, retrievable via admin API
 
 **Repos:**
-- Work:     [vobiz-ai/Vobiz-Voicemail-XML-Python](https://github.com/vobiz-ai/Vobiz-Voicemail-XML-Python)
+- Work:     [vobiz-ai/vobiz-xml-voicemail](https://github.com/vobiz-ai/vobiz-xml-voicemail)
 - Personal: [Piyush-sahoo/Vobiz-Voicemail-XML-Python](https://github.com/Piyush-sahoo/Vobiz-Voicemail-XML-Python)
 
 ### Use Case
@@ -242,7 +242,7 @@ python server.py
 > Generate a 6-digit OTP, call the user, read it digit by digit, verify on your backend
 
 **Repos:**
-- Work:     [vobiz-ai/Vobiz-OTP-call-XML-Python](https://github.com/vobiz-ai/Vobiz-OTP-call-XML-Python)
+- Work:     [vobiz-ai/vobiz-xml-otp-call](https://github.com/vobiz-ai/vobiz-xml-otp-call)
 - Personal: [Piyush-sahoo/Vobiz-OTP-call-XML-Python](https://github.com/Piyush-sahoo/Vobiz-OTP-call-XML-Python)
 
 ### Use Case
@@ -337,7 +337,7 @@ python server.py
 > Outbound reminder call with confirm / reschedule / cancel — outcomes stored per appointment
 
 **Repos:**
-- Work:     [vobiz-ai/Vobiz-Appointment-reminder-XML-Python](https://github.com/vobiz-ai/Vobiz-Appointment-reminder-XML-Python)
+- Work:     [vobiz-ai/vobiz-xml-appointment-reminder](https://github.com/vobiz-ai/vobiz-xml-appointment-reminder)
 - Personal: [Piyush-sahoo/Vobiz-Appointment-reminder-XML-Python](https://github.com/Piyush-sahoo/Vobiz-Appointment-reminder-XML-Python)
 
 ### Use Case
@@ -433,7 +433,7 @@ pending → aborted  (cancelled via API before call is made)
 > Outbound 3-question DTMF survey with results API and CSV export
 
 **Repos:**
-- Work:     [vobiz-ai/Vobiz-Call-Survey-XML-Python](https://github.com/vobiz-ai/Vobiz-Call-Survey-XML-Python)
+- Work:     [vobiz-ai/vobiz-xml-call-survey](https://github.com/vobiz-ai/vobiz-xml-call-survey)
 - Personal: [Piyush-sahoo/Vobiz-Call-Survey-XML-Python](https://github.com/Piyush-sahoo/Vobiz-Call-Survey-XML-Python)
 
 ### Use Case
@@ -533,7 +533,7 @@ Unanswered questions are skipped gracefully via `executionTimeout` fallback.
 > Hold music queue with round-robin agent dispatch, retry cycles and voicemail fallback
 
 **Repos:**
-- Work:     [vobiz-ai/Vobiz-Call-Queue-XML-Python](https://github.com/vobiz-ai/Vobiz-Call-Queue-XML-Python)
+- Work:     [vobiz-ai/vobiz-xml-call-queue](https://github.com/vobiz-ai/vobiz-xml-call-queue)
 - Personal: [Piyush-sahoo/Vobiz-Call-Queue-XML-Python](https://github.com/Piyush-sahoo/Vobiz-Call-Queue-XML-Python)
 
 ### Use Case
@@ -724,7 +724,7 @@ To add a new language (e.g. Tamil), create `/tamil-menu` and `/tamil-choice` rou
 > Collect a caller's phone number via keypad (DTMF + # terminator) with validation and duplicate detection
 
 **Repos:**
-- Work:     [vobiz-ai/Vobiz-Number-Capture-XML-Python](https://github.com/vobiz-ai/Vobiz-Number-Capture-XML-Python)
+- Work:     [vobiz-ai/vobiz-xml-number-capture](https://github.com/vobiz-ai/vobiz-xml-number-capture)
 - Personal: [Piyush-sahoo/Vobiz-Number-Capture-XML-Python](https://github.com/Piyush-sahoo/Vobiz-Number-Capture-XML-Python)
 
 ### Use Case
