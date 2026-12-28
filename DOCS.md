@@ -17,7 +17,7 @@ A collection of real-world Vobiz XML call flow examples built with Python and Fa
 
 ```bash
 # 1. Clone the example repo you want
-git clone git@github.com:Piyush-sahoo/<repo-name>.git
+git clone https://github.com/vobiz-ai/<repo-name>.git
 cd <repo-name>
 
 # 2. Create .env
@@ -40,21 +40,19 @@ python server.py
 - [04. Appointment Reminder](#appointment-reminder)
 - [05. Call Survey](#call-survey)
 - [06. Call Queue](#call-queue)
-- [07. Language Selection](#language-selection)
-- [08. Number Capture](#number-capture)
+- [07. Number Capture](#number-capture)
 
 ## Examples at a Glance
 
 | # | Example | What it does |
 | --- | --- | --- |
-| **01** | [IVR Menu](https://github.com/vobiz-ai/Vobiz-IVR-XML-Python) | Multi-level Interactive Voice Response menu with dynamic config and call analytics |
-| **02** | [Voicemail](https://github.com/vobiz-ai/Vobiz-Voicemail-XML-Python) | Caller leaves a voice message — recording is saved, retrievable via admin API |
-| **03** | [OTP Call](https://github.com/vobiz-ai/Vobiz-OTP-call-XML-Python) | Generate a 6-digit OTP, call the user, read it digit by digit, verify on your backend |
-| **04** | [Appointment Reminder](https://github.com/vobiz-ai/Vobiz-Appointment-reminder-XML-Python) | Outbound reminder call with confirm / reschedule / cancel — outcomes stored per appointment |
-| **05** | [Call Survey](https://github.com/vobiz-ai/Vobiz-Call-Survey-XML-Python) | Outbound 3-question DTMF survey with results API and CSV export |
-| **06** | [Call Queue](https://github.com/vobiz-ai/Vobiz-Call-Queue-XML-Python) | Hold music queue with round-robin agent dispatch, retry cycles and voicemail fallback |
-| **07** | [Language Selection](https://github.com/vobiz-ai/Vobiz-Language-Selection-XML-Python) | Bilingual IVR with caller language preference memory — repeat callers skip the menu |
-| **08** | [Number Capture](https://github.com/vobiz-ai/Vobiz-Number-Capture-XML-Python) | Collect a caller's phone number via keypad (DTMF + # terminator) with validation and duplicate detection |
+| **01** | [IVR Menu](https://github.com/vobiz-ai/vobiz-xml-ivr) | Multi-level Interactive Voice Response menu with dynamic config and call analytics |
+| **02** | [Voicemail](https://github.com/vobiz-ai/vobiz-xml-voicemail) | Caller leaves a voice message — recording is saved, retrievable via admin API |
+| **03** | [OTP Call](https://github.com/vobiz-ai/vobiz-xml-otp-call) | Generate a 6-digit OTP, call the user, read it digit by digit, verify on your backend |
+| **04** | [Appointment Reminder](https://github.com/vobiz-ai/vobiz-xml-appointment-reminder) | Outbound reminder call with confirm / reschedule / cancel — outcomes stored per appointment |
+| **05** | [Call Survey](https://github.com/vobiz-ai/vobiz-xml-call-survey) | Outbound 3-question DTMF survey with results API and CSV export |
+| **06** | [Call Queue](https://github.com/vobiz-ai/vobiz-xml-call-queue) | Hold music queue with round-robin agent dispatch, retry cycles and voicemail fallback |
+| **07** | [Number Capture](https://github.com/vobiz-ai/vobiz-xml-number-capture) | Collect a caller's phone number via keypad (DTMF + # terminator) with validation and duplicate detection |
 
 ---
 
@@ -62,9 +60,7 @@ python server.py
 
 > Multi-level Interactive Voice Response menu with dynamic config and call analytics
 
-**Repos:**
-- Work:     [vobiz-ai/Vobiz-IVR-XML-Python](https://github.com/vobiz-ai/Vobiz-IVR-XML-Python)
-- Personal: [Piyush-sahoo/Vobiz-IVR-XML-Python](https://github.com/Piyush-sahoo/Vobiz-IVR-XML-Python)
+**Repo:** [vobiz-ai/vobiz-xml-ivr](https://github.com/vobiz-ai/vobiz-xml-ivr)
 
 ### Use Case
 
@@ -153,8 +149,8 @@ Company main phone line — route callers to Sales, Support, Billing or an Opera
 ### Setup
 
 ```bash
-git clone git@github.com:Piyush-sahoo/Vobiz-IVR-XML-Python.git
-cd Vobiz-IVR-XML-Python
+git clone https://github.com/vobiz-ai/vobiz-xml-ivr.git
+cd vobiz-xml-ivr
 cp .env.example .env
 pip install -r requirements.txt
 python server.py
@@ -166,9 +162,7 @@ python server.py
 
 > Caller leaves a voice message — recording is saved, retrievable via admin API
 
-**Repos:**
-- Work:     [vobiz-ai/Vobiz-Voicemail-XML-Python](https://github.com/vobiz-ai/Vobiz-Voicemail-XML-Python)
-- Personal: [Piyush-sahoo/Vobiz-Voicemail-XML-Python](https://github.com/Piyush-sahoo/Vobiz-Voicemail-XML-Python)
+**Repo:** [vobiz-ai/vobiz-xml-voicemail](https://github.com/vobiz-ai/vobiz-xml-voicemail)
 
 ### Use Case
 
@@ -228,8 +222,8 @@ Business voicemail system. Caller hears a greeting, records a message (up to 60s
 ### Setup
 
 ```bash
-git clone git@github.com:Piyush-sahoo/Vobiz-Voicemail-XML-Python.git
-cd Vobiz-Voicemail-XML-Python
+git clone https://github.com/vobiz-ai/vobiz-xml-voicemail.git
+cd vobiz-xml-voicemail
 cp .env.example .env
 pip install -r requirements.txt
 python server.py
@@ -241,9 +235,7 @@ python server.py
 
 > Generate a 6-digit OTP, call the user, read it digit by digit, verify on your backend
 
-**Repos:**
-- Work:     [vobiz-ai/Vobiz-OTP-call-XML-Python](https://github.com/vobiz-ai/Vobiz-OTP-call-XML-Python)
-- Personal: [Piyush-sahoo/Vobiz-OTP-call-XML-Python](https://github.com/Piyush-sahoo/Vobiz-OTP-call-XML-Python)
+**Repo:** [vobiz-ai/vobiz-xml-otp-call](https://github.com/vobiz-ai/vobiz-xml-otp-call)
 
 ### Use Case
 
@@ -310,8 +302,8 @@ Your App
 ### Setup
 
 ```bash
-git clone git@github.com:Piyush-sahoo/Vobiz-OTP-call-XML-Python.git
-cd Vobiz-OTP-call-XML-Python
+git clone https://github.com/vobiz-ai/vobiz-xml-otp-call.git
+cd vobiz-xml-otp-call
 cp .env.example .env
 pip install -r requirements.txt
 python server.py
@@ -336,9 +328,7 @@ python server.py
 
 > Outbound reminder call with confirm / reschedule / cancel — outcomes stored per appointment
 
-**Repos:**
-- Work:     [vobiz-ai/Vobiz-Appointment-reminder-XML-Python](https://github.com/vobiz-ai/Vobiz-Appointment-reminder-XML-Python)
-- Personal: [Piyush-sahoo/Vobiz-Appointment-reminder-XML-Python](https://github.com/Piyush-sahoo/Vobiz-Appointment-reminder-XML-Python)
+**Repo:** [vobiz-ai/vobiz-xml-appointment-reminder](https://github.com/vobiz-ai/vobiz-xml-appointment-reminder)
 
 ### Use Case
 
@@ -408,8 +398,8 @@ Your CRM
 ### Setup
 
 ```bash
-git clone git@github.com:Piyush-sahoo/Vobiz-Appointment-reminder-XML-Python.git
-cd Vobiz-Appointment-reminder-XML-Python
+git clone https://github.com/vobiz-ai/vobiz-xml-appointment-reminder.git
+cd vobiz-xml-appointment-reminder
 cp .env.example .env
 pip install -r requirements.txt
 python server.py
@@ -432,9 +422,7 @@ pending → aborted  (cancelled via API before call is made)
 
 > Outbound 3-question DTMF survey with results API and CSV export
 
-**Repos:**
-- Work:     [vobiz-ai/Vobiz-Call-Survey-XML-Python](https://github.com/vobiz-ai/Vobiz-Call-Survey-XML-Python)
-- Personal: [Piyush-sahoo/Vobiz-Call-Survey-XML-Python](https://github.com/Piyush-sahoo/Vobiz-Call-Survey-XML-Python)
+**Repo:** [vobiz-ai/vobiz-xml-call-survey](https://github.com/vobiz-ai/vobiz-xml-call-survey)
 
 ### Use Case
 
@@ -508,8 +496,8 @@ Your App
 ### Setup
 
 ```bash
-git clone git@github.com:Piyush-sahoo/Vobiz-Call-Survey-XML-Python.git
-cd Vobiz-Call-Survey-XML-Python
+git clone https://github.com/vobiz-ai/vobiz-xml-call-survey.git
+cd vobiz-xml-call-survey
 cp .env.example .env
 pip install -r requirements.txt
 python server.py
@@ -532,9 +520,7 @@ Unanswered questions are skipped gracefully via `executionTimeout` fallback.
 
 > Hold music queue with round-robin agent dispatch, retry cycles and voicemail fallback
 
-**Repos:**
-- Work:     [vobiz-ai/Vobiz-Call-Queue-XML-Python](https://github.com/vobiz-ai/Vobiz-Call-Queue-XML-Python)
-- Personal: [Piyush-sahoo/Vobiz-Call-Queue-XML-Python](https://github.com/Piyush-sahoo/Vobiz-Call-Queue-XML-Python)
+**Repo:** [vobiz-ai/vobiz-xml-call-queue](https://github.com/vobiz-ai/vobiz-xml-call-queue)
 
 ### Use Case
 
@@ -613,109 +599,12 @@ Supervisor
 ### Setup
 
 ```bash
-git clone git@github.com:Piyush-sahoo/Vobiz-Call-Queue-XML-Python.git
-cd Vobiz-Call-Queue-XML-Python
+git clone https://github.com/vobiz-ai/vobiz-xml-call-queue.git
+cd vobiz-xml-call-queue
 cp .env.example .env
 pip install -r requirements.txt
 python server.py
 ```
-
----
-
-## Language Selection
-
-> Bilingual IVR with caller language preference memory — repeat callers skip the menu
-
-**Repos:**
-- Work:     [vobiz-ai/Vobiz-Language-Selection-XML-Python](https://github.com/vobiz-ai/Vobiz-Language-Selection-XML-Python)
-- Personal: [Piyush-sahoo/Vobiz-Language-Selection-XML-Python](https://github.com/Piyush-sahoo/Vobiz-Language-Selection-XML-Python)
-
-### Use Case
-
-Multi-language customer service. New callers select English or Hindi. Their choice is stored against their phone number. On the next call, the menu is skipped and they go directly to their language. Analytics show language distribution across all callers.
-
-### Call Flow
-
-```
-New Caller → /answer
-  └── PreferenceStore.get(from_number) = None  → show language menu
-        "For English press 1. Hindi ke liye 2 dabaein."
-          ├── 1 → PreferenceStore.save(phone, "en") → English Menu
-          │         1 → Product info (en-US TTS)
-          │         2 → Connect to English agent → <Dial>
-          │         0 → Back to language selection
-          └── 2 → PreferenceStore.save(phone, "hi") → Hindi Menu
-                    1 → Product info (hi-IN TTS)
-                    2 → Connect to Hindi agent → <Dial>
-                    0 → Back
-
-Repeat Caller → /answer
-  └── PreferenceStore.get(from_number) = "en"  → skip menu → English Menu directly
-```
-
-### Files
-
-- `server.py`
-- `preference_store.py`
-- `requirements.txt`
-- `.env.example`
-- `README.md`
-
-### Vobiz Webhooks
-
-| Method | Path | Description |
-| --- | --- | --- |
-| POST | `/answer` | Checks preference — skips menu for known callers |
-| POST | `/lang-choice` | Saves language choice + routes to sub-menu |
-| POST | `/english-menu` | English sub-menu |
-| POST | `/english-choice` | Routes English choices |
-| POST | `/hindi-menu` | Hindi sub-menu |
-| POST | `/hindi-choice` | Routes Hindi choices |
-| POST | `/dial-complete` | Shared callback after any Dial |
-| POST | `/hangup` | Call ended webhook |
-
-### Your App API
-
-| Method | Path | Description |
-| --- | --- | --- |
-| GET | `/preferences` | List all stored caller language preferences |
-| GET | `/preferences/analytics` | Language distribution across all callers |
-| GET | `/preferences/{phone}` | Get stored language for a specific caller |
-| DELETE | `/preferences/{phone}` | Reset preference — caller sees menu again |
-
-### XML Elements Used
-
-`<Speak language=en-US>`, `<Speak language=hi-IN>`, `<Gather inputType=dtmf>`, `<Redirect>`, `<Dial><Number>`, `<Hangup>`
-
-### Environment Variables
-
-| Variable | Required | Description |
-| --- | --- | --- |
-| FROM_NUMBER | Yes | Your Vobiz DID |
-| AGENT_NUMBER | Yes | Number to transfer to for agent calls |
-| HTTP_PORT | No | Server port (default: 8000) |
-| PUBLIC_URL | No | Production URL — skips ngrok if set |
-| NGROK_AUTH_TOKEN | No | ngrok auth token for local dev |
-
-### Setup
-
-```bash
-git clone git@github.com:Piyush-sahoo/Vobiz-Language-Selection-XML-Python.git
-cd Vobiz-Language-Selection-XML-Python
-cp .env.example .env
-pip install -r requirements.txt
-python server.py
-```
-
-### Notes
-
-**Supported Languages:**
-| Code | Label | TTS Code |
-|------|-------|----------|
-| `en` | English | `en-US` |
-| `hi` | Hindi | `hi-IN` |
-
-To add a new language (e.g. Tamil), create `/tamil-menu` and `/tamil-choice` routes using `<Speak language="ta-IN">`.
 
 ---
 
@@ -723,9 +612,7 @@ To add a new language (e.g. Tamil), create `/tamil-menu` and `/tamil-choice` rou
 
 > Collect a caller's phone number via keypad (DTMF + # terminator) with validation and duplicate detection
 
-**Repos:**
-- Work:     [vobiz-ai/Vobiz-Number-Capture-XML-Python](https://github.com/vobiz-ai/Vobiz-Number-Capture-XML-Python)
-- Personal: [Piyush-sahoo/Vobiz-Number-Capture-XML-Python](https://github.com/Piyush-sahoo/Vobiz-Number-Capture-XML-Python)
+**Repo:** [vobiz-ai/vobiz-xml-number-capture](https://github.com/vobiz-ai/vobiz-xml-number-capture)
 
 ### Use Case
 
@@ -792,8 +679,8 @@ Your App
 ### Setup
 
 ```bash
-git clone git@github.com:Piyush-sahoo/Vobiz-Number-Capture-XML-Python.git
-cd Vobiz-Number-Capture-XML-Python
+git clone https://github.com/vobiz-ai/vobiz-xml-number-capture.git
+cd vobiz-xml-number-capture
 cp .env.example .env
 pip install -r requirements.txt
 python server.py
