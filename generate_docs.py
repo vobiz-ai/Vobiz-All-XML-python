@@ -16,7 +16,7 @@ EXAMPLES = [
     {
         "id": "01",
         "name": "IVR Menu",
-        "repo": "Vobiz-IVR-XML-Python",
+        "repo": "vobiz-xml-ivr",
         "folder": "01_ivr_menu",
         "tagline": "Multi-level Interactive Voice Response menu with dynamic config and call analytics",
         "use_case": "Company main phone line — route callers to Sales, Support, Billing or an Operator via keypad input. Transfer numbers are updated at runtime via API with no restart needed.",
@@ -99,7 +99,7 @@ EXAMPLES = [
     {
         "id": "02",
         "name": "Voicemail",
-        "repo": "Vobiz-Voicemail-XML-Python",
+        "repo": "vobiz-xml-voicemail",
         "folder": "02_voicemail",
         "tagline": "Caller leaves a voice message — recording is saved, retrievable via admin API",
         "use_case": "Business voicemail system. Caller hears a greeting, records a message (up to 60s), presses * to stop. The recording MP3 URL is saved and exposed via a REST API for your admin dashboard.",
@@ -151,7 +151,7 @@ EXAMPLES = [
     {
         "id": "03",
         "name": "OTP Call",
-        "repo": "Vobiz-OTP-call-XML-Python",
+        "repo": "vobiz-xml-otp-call",
         "folder": "03_otp_call",
         "tagline": "Generate a 6-digit OTP, call the user, read it digit by digit, verify on your backend",
         "use_case": "Phone-based two-factor authentication. Your app calls POST /send-otp with a phone number. The server generates an OTP, triggers an outbound Vobiz call, and reads the code aloud one digit at a time with 1-second pauses. Your app then calls POST /verify-otp to check what the user typed.",
@@ -218,7 +218,7 @@ Your App
     {
         "id": "04",
         "name": "Appointment Reminder",
-        "repo": "Vobiz-Appointment-reminder-XML-Python",
+        "repo": "vobiz-xml-appointment-reminder",
         "folder": "04_appointment_reminder",
         "tagline": "Outbound reminder call with confirm / reschedule / cancel — outcomes stored per appointment",
         "use_case": "CRM or booking system triggers reminder calls before appointments. The callee presses 1 to confirm, 2 to request reschedule, or 3 to cancel (with a double-confirm step). All outcomes are stored and queryable via API.",
@@ -286,7 +286,7 @@ pending → aborted  (cancelled via API before call is made)
     {
         "id": "05",
         "name": "Call Survey",
-        "repo": "Vobiz-Call-Survey-XML-Python",
+        "repo": "vobiz-xml-call-survey",
         "folder": "05_survey",
         "tagline": "Outbound 3-question DTMF survey with results API and CSV export",
         "use_case": "Post-service feedback collection. Your app triggers a survey call. The caller answers 3 questions via keypad. Results are stored, queryable via API, and exportable as CSV for analytics platforms.",
@@ -358,7 +358,7 @@ Unanswered questions are skipped gracefully via `executionTimeout` fallback.""",
     {
         "id": "06",
         "name": "Call Queue",
-        "repo": "Vobiz-Call-Queue-XML-Python",
+        "repo": "vobiz-xml-call-queue",
         "folder": "06_call_queue",
         "tagline": "Hold music queue with round-robin agent dispatch, retry cycles and voicemail fallback",
         "use_case": "Support call queue. Callers are placed on hold while the server tries available agents in round-robin order. After configurable retry cycles, falls back to voicemail. Agents register themselves via API.",
@@ -444,91 +444,8 @@ Supervisor
     },
     {
         "id": "07",
-        "name": "Language Selection",
-        "repo": "Vobiz-Language-Selection-XML-Python",
-        "folder": "07_language_selection",
-        "tagline": "Bilingual IVR with caller language preference memory — repeat callers skip the menu",
-        "use_case": "Multi-language customer service. New callers select English or Hindi. Their choice is stored against their phone number. On the next call, the menu is skipped and they go directly to their language. Analytics show language distribution across all callers.",
-        "flow": """\
-```
-New Caller → /answer
-  └── PreferenceStore.get(from_number) = None  → show language menu
-        "For English press 1. Hindi ke liye 2 dabaein."
-          ├── 1 → PreferenceStore.save(phone, "en") → English Menu
-          │         1 → Product info (en-US TTS)
-          │         2 → Connect to English agent → <Dial>
-          │         0 → Back to language selection
-          └── 2 → PreferenceStore.save(phone, "hi") → Hindi Menu
-                    1 → Product info (hi-IN TTS)
-                    2 → Connect to Hindi agent → <Dial>
-                    0 → Back
-
-Repeat Caller → /answer
-  └── PreferenceStore.get(from_number) = "en"  → skip menu → English Menu directly
-```""",
-        "vobiz_webhooks": [
-            ("POST", "/answer", "Checks preference — skips menu for known callers"),
-            ("POST", "/lang-choice", "Saves language choice + routes to sub-menu"),
-            ("POST", "/english-menu", "English sub-menu"),
-            ("POST", "/english-choice", "Routes English choices"),
-            ("POST", "/hindi-menu", "Hindi sub-menu"),
-            ("POST", "/hindi-choice", "Routes Hindi choices"),
-            ("POST", "/dial-complete", "Shared callback after any Dial"),
-            ("POST", "/hangup", "Call ended webhook"),
-        ],
-        "app_api": [
-            ("GET", "/preferences", "List all stored caller language preferences"),
-            (
-                "GET",
-                "/preferences/analytics",
-                "Language distribution across all callers",
-            ),
-            (
-                "GET",
-                "/preferences/{phone}",
-                "Get stored language for a specific caller",
-            ),
-            (
-                "DELETE",
-                "/preferences/{phone}",
-                "Reset preference — caller sees menu again",
-            ),
-        ],
-        "xml_elements": [
-            "<Speak language=en-US>",
-            "<Speak language=hi-IN>",
-            "<Gather inputType=dtmf>",
-            "<Redirect>",
-            "<Dial><Number>",
-            "<Hangup>",
-        ],
-        "env_vars": [
-            ("FROM_NUMBER", "Yes", "Your Vobiz DID"),
-            ("AGENT_NUMBER", "Yes", "Number to transfer to for agent calls"),
-            ("HTTP_PORT", "No", "Server port (default: 8000)"),
-            ("PUBLIC_URL", "No", "Production URL — skips ngrok if set"),
-            ("NGROK_AUTH_TOKEN", "No", "ngrok auth token for local dev"),
-        ],
-        "files": [
-            "server.py",
-            "preference_store.py",
-            "requirements.txt",
-            ".env.example",
-            "README.md",
-        ],
-        "notes": """\
-**Supported Languages:**
-| Code | Label | TTS Code |
-|------|-------|----------|
-| `en` | English | `en-US` |
-| `hi` | Hindi | `hi-IN` |
-
-To add a new language (e.g. Tamil), create `/tamil-menu` and `/tamil-choice` routes using `<Speak language="ta-IN">`.""",
-    },
-    {
-        "id": "08",
         "name": "Number Capture",
-        "repo": "Vobiz-Number-Capture-XML-Python",
+        "repo": "vobiz-xml-number-capture",
         "folder": "08_number_capture",
         "tagline": "Collect a caller's phone number via keypad (DTMF + # terminator) with validation and duplicate detection",
         "use_case": "Lead capture or contact registration. The caller enters a 10-digit number followed by #, hears it read back, and confirms. Captured numbers are stored with duplicate detection and exportable as CSV for CRM import.",
@@ -652,7 +569,7 @@ def generate_docs() -> str:
     lines.append("## Quick Start\n")
     lines.append("```bash")
     lines.append("# 1. Clone the example repo you want")
-    lines.append("git clone git@github.com:Piyush-sahoo/<repo-name>.git")
+    lines.append("git clone https://github.com/vobiz-ai/<repo-name>.git")
     lines.append("cd <repo-name>\n")
     lines.append("# 2. Create .env")
     lines.append("cp .env.example .env")
@@ -694,12 +611,8 @@ def generate_docs() -> str:
         lines.append(f"> {ex['tagline']}\n")
 
         # Repos
-        lines.append("**Repos:**")
         lines.append(
-            f"- Work:     [vobiz-ai/{ex['repo']}](https://github.com/vobiz-ai/{ex['repo']})"
-        )
-        lines.append(
-            f"- Personal: [Piyush-sahoo/{ex['repo']}](https://github.com/Piyush-sahoo/{ex['repo']})\n"
+            f"**Repo:** [vobiz-ai/{ex['repo']}](https://github.com/vobiz-ai/{ex['repo']})\n"
         )
 
         # Use case
@@ -751,7 +664,7 @@ def generate_docs() -> str:
         # Setup
         lines.append("### Setup\n")
         lines.append("```bash")
-        lines.append(f"git clone git@github.com:Piyush-sahoo/{ex['repo']}.git")
+        lines.append(f"git clone https://github.com/vobiz-ai/{ex['repo']}.git")
         lines.append(f"cd {ex['repo']}")
         lines.append("cp .env.example .env")
         lines.append("pip install -r requirements.txt")
